@@ -6,7 +6,7 @@ jobs:
   test-storybook:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    if: github.event.deployment_status.environment == 'chromatic' && github.event.deployment_status.state == 'success'
+    if: github.event.deployment_status.environment == 'chromatic' && github.event.deployment_status.state == 'success' && github.event.deployment_status.environment_url != ''
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
