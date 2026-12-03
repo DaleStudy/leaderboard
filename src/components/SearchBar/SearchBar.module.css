@@ -17,6 +17,8 @@
 
   input {
     border: 0;
+    flex: 1;
+    min-width: 0;
   }
 
   div[role="separator"] {
@@ -24,6 +26,7 @@
     height: 16px;
     border: 1px solid #846de9;
     margin-right: 10px;
+    flex-shrink: 0;
   }
 
   select {
