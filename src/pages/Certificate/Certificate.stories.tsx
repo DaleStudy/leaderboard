@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { delay, graphql, HttpResponse } from "msw";
+import { delay, HttpResponse } from "msw";
+import { graphql } from "msw/graphql";
 
+import { GRAPHQL_URL } from "../../api/infra/gitHub/gitHubClient";
 import Certificate from "./Certificate";
+
+const gitHub = graphql.link(GRAPHQL_URL);
 
 const meta: Meta<typeof Certificate> = {
   component: Certificate,
@@ -11,10 +15,10 @@ const meta: Meta<typeof Certificate> = {
     },
     msw: {
       handlers: [
-        graphql.query("GetTeams", () =>
+        gitHub.query("GetTeams", () =>
           HttpResponse.json({ data: { teams: [{ name: "leetcode02" }] } }),
         ),
-        graphql.query("GetTeamMembers", () =>
+        gitHub.query("GetTeamMembers", () =>
           HttpResponse.json({
             data: {
               members: [
@@ -39,9 +43,7 @@ export const Default: StoryObj<typeof Certificate> = {};
 export const Loading: StoryObj<typeof meta> = {
   parameters: {
     msw: {
-      handlers: [
-        graphql.query("GetTeams", async () => await delay("infinite")),
-      ],
+      handlers: [gitHub.query("GetTeams", async () => await delay("infinite"))],
     },
   },
 };
@@ -50,10 +52,10 @@ export const NotFound: StoryObj<typeof meta> = {
   parameters: {
     msw: {
       handlers: [
-        graphql.query("GetTeams", () =>
+        gitHub.query("GetTeams", () =>
           HttpResponse.json({ data: { teams: [{ name: "leetcode02" }] } }),
         ),
-        graphql.query("GetTeamMembers", () =>
+        gitHub.query("GetTeamMembers", () =>
           HttpResponse.json({
             data: {
               members: [],
@@ -69,7 +71,7 @@ export const ServerError: StoryObj<typeof meta> = {
   parameters: {
     msw: {
       handlers: [
-        graphql.query("GetTeams", () =>
+        gitHub.query("GetTeams", () =>
           HttpResponse.json({
             errors: [
               {
@@ -78,7 +80,7 @@ export const ServerError: StoryObj<typeof meta> = {
             ],
           }),
         ),
-        graphql.query("GetTeamMembers", () =>
+        gitHub.query("GetTeamMembers", () =>
           HttpResponse.json({
             errors: [
               {

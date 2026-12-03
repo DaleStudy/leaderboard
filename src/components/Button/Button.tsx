@@ -19,7 +19,7 @@ export default function Button({
   onClick,
   ...props
 }: PropsWithChildren<ButtonProps>) {
-  const schedule = useRef<NodeJS.Timer>();
+  const schedule = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const handleOnClick = (e: MouseEvent<HTMLButtonElement>) => {
     clearTimeout(schedule.current);

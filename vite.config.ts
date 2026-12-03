@@ -9,9 +9,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, "index.html"),
-        progress: resolve(__dirname, "progress.html"),
-        certificate: resolve(__dirname, "certificate.html"),
+        main: resolve(import.meta.dirname, "index.html"),
+        progress: resolve(import.meta.dirname, "progress.html"),
+        certificate: resolve(import.meta.dirname, "certificate.html"),
       },
     },
   },

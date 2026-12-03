@@ -13,7 +13,7 @@ import { gradeEmojiMap } from "./constants";
 vi.mock("../../hooks/useMembers");
 
 afterAll(() => {
-  vi.mocked(window.print).mockRestore();
+  vi.unstubAllGlobals();
 });
 
 test("render the loading message while fetching members", () => {
@@ -211,7 +211,7 @@ test("calls window.print when the print button is clicked", async () => {
     }),
   );
 
-  vi.spyOn(window, "print").mockImplementation(() => {});
+  vi.stubGlobal("print", vi.fn());
   location.href = new URL(`?member=test1`, location.href).toString();
   render(<Certificate />);
 

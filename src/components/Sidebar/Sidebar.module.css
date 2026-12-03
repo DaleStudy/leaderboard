@@ -81,7 +81,7 @@
   font-size: 14px;
   color: var(--text-secondary);
   margin-bottom: 20px;
-  font-weight: var(var(--font-weight-regular));
+  font-weight: var(--font-weight-regular);
   @media (min-width: 1080px) {
     margin-bottom: 25px;
   }

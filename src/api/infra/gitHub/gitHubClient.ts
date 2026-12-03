@@ -1,7 +1,9 @@
 import { ApolloClient, InMemoryCache, gql } from "@apollo/client";
 
+export const GRAPHQL_URL = "https://graphql.daleseo.workers.dev/";
+
 const client = new ApolloClient({
-  uri: "https://graphql.daleseo.workers.dev/",
+  uri: GRAPHQL_URL,
   cache: new InMemoryCache(),
 });
 
