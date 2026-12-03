@@ -1,9 +1,15 @@
-import { ApolloClient, InMemoryCache, gql } from "@apollo/client";
+import {
+  ApolloClient,
+  HttpLink,
+  InMemoryCache,
+  gql,
+  type TypedDocumentNode,
+} from "@apollo/client";
 
 export const GRAPHQL_URL = "https://graphql.daleseo.workers.dev/";
 
 const client = new ApolloClient({
-  uri: GRAPHQL_URL,
+  link: new HttpLink({ uri: GRAPHQL_URL }),
   cache: new InMemoryCache(),
 });
 
@@ -14,15 +20,16 @@ export interface GitHubTeam {
 }
 
 export async function getTeams() {
-  const query = gql`
+  const query: TypedDocumentNode<{ teams: GitHubTeam[] }> = gql`
     query GetTeams {
       teams {
         name
       }
     }
   `;
-  const { data } = await client.query<{ teams: GitHubTeam[] }>({
+  const { data } = await client.query({
     query,
+    errorPolicy: "none",
   });
   return data.teams;
 }
@@ -33,7 +40,10 @@ export interface GitHubMember {
 }
 
 export async function getTeamMembers(teamName: string) {
-  const query = gql`
+  const query: TypedDocumentNode<
+    { members: GitHubMember[] },
+    { teamName: string }
+  > = gql`
     query GetTeamMembers($teamName: String!) {
       members(teamName: $teamName) {
         login
@@ -41,8 +51,9 @@ export async function getTeamMembers(teamName: string) {
       }
     }
   `;
-  const { data } = await client.query<{ members: GitHubMember[] }>({
+  const { data } = await client.query({
     query,
+    errorPolicy: "none",
     variables: { teamName },
   });
   return data.members;
@@ -54,7 +65,7 @@ export type GitHubTree = {
 };
 
 export async function getGitTrees() {
-  const query = gql`
+  const query: TypedDocumentNode<{ gitTrees: GitHubTree[] }> = gql`
     query GetGitTrees {
       gitTrees {
         path
@@ -62,8 +73,9 @@ export async function getGitTrees() {
       }
     }
   `;
-  const { data } = await client.query<{ gitTrees: GitHubTree[] }>({
+  const { data } = await client.query({
     query,
+    errorPolicy: "none",
   });
   return data.gitTrees;
 }
