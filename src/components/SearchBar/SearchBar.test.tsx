@@ -1,15 +1,15 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, type Mock, test, vi } from "vitest";
 import type { Filter } from "../../hooks/useMembers";
 import SearchBar from "./SearchBar";
 
 const totalCohorts = 5;
-let onSearchMock: ReturnType<typeof vi.fn>;
+let onSearchMock: Mock<(filter: Filter) => void>;
 let filter: Filter;
 
 beforeEach(() => {
-  onSearchMock = vi.fn();
+  onSearchMock = vi.fn<(filter: Filter) => void>();
   filter = { name: "", cohort: null };
 });
 

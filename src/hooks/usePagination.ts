@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 type UsePagination = <Data>(params: {
   totalItems: Data[];
@@ -11,8 +11,16 @@ type UsePagination = <Data>(params: {
   goPrevious: () => void;
 };
 
+const firstPage = (items: unknown[]) => (items.length === 0 ? 0 : 1);
+
 const usePagination: UsePagination = ({ totalItems, pageSize = 16 }) => {
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(() => firstPage(totalItems));
+  const [prevTotalItems, setPrevTotalItems] = useState(totalItems);
+
+  if (totalItems !== prevTotalItems) {
+    setPrevTotalItems(totalItems);
+    setCurrentPage(firstPage(totalItems));
+  }
 
   const totalPages = Math.ceil(totalItems.length / pageSize);
 
@@ -27,10 +35,6 @@ const usePagination: UsePagination = ({ totalItems, pageSize = 16 }) => {
   const goPrevious = () => {
     setCurrentPage((prev) => Math.max(prev - 1, 1));
   };
-
-  useEffect(() => {
-    setCurrentPage(totalItems.length === 0 ? 0 : 1);
-  }, [totalItems]);
 
   return {
     currentPage,

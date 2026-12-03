@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 import type { Filter } from "../../hooks/useMembers";
 
@@ -17,10 +17,12 @@ export default function SearchBar({
 }: SearchBarProps) {
   const [debounceTimeout, setDebounceTimeout] = useState<number | null>(null);
   const [localName, setLocalName] = useState<string>(filter.name);
+  const [prevFilterName, setPrevFilterName] = useState<string>(filter.name);
 
-  useEffect(() => {
+  if (filter.name !== prevFilterName) {
+    setPrevFilterName(filter.name);
     setLocalName(filter.name);
-  }, [filter.name]);
+  }
 
   const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;

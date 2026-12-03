@@ -1,18 +1,23 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { delay, graphql, HttpResponse } from "msw";
+import { delay, HttpResponse } from "msw";
+import { graphql } from "msw/graphql";
+
+import { GRAPHQL_URL } from "../../api/infra/gitHub/gitHubClient";
 import Leaderboard from "./Leaderboard";
+
+const gitHub = graphql.link(GRAPHQL_URL);
 
 const meta = {
   component: Leaderboard,
   parameters: {
     msw: {
       handlers: [
-        graphql.query("GetTeams", () =>
+        gitHub.query("GetTeams", () =>
           HttpResponse.json({
             data: { teams: [{ name: "leetcode01" }, { name: "leetcode02" }] },
           }),
         ),
-        graphql.query("GetTeamMembers", ({ variables }) => {
+        gitHub.query("GetTeamMembers", ({ variables }) => {
           const { teamName } = variables;
           if (teamName == "leetcode01") {
             return HttpResponse.json({
@@ -67,9 +72,7 @@ export const Default: StoryObj<typeof meta> = {};
 export const Loading: StoryObj<typeof meta> = {
   parameters: {
     msw: {
-      handlers: [
-        graphql.query("GetTeams", async () => await delay("infinite")),
-      ],
+      handlers: [gitHub.query("GetTeams", async () => await delay("infinite"))],
     },
   },
 };
@@ -78,7 +81,7 @@ export const ServerError: StoryObj<typeof meta> = {
   parameters: {
     msw: {
       handlers: [
-        graphql.query("GetTeams", () =>
+        gitHub.query("GetTeams", () =>
           HttpResponse.json({
             errors: [
               {
@@ -87,7 +90,7 @@ export const ServerError: StoryObj<typeof meta> = {
             ],
           }),
         ),
-        graphql.query("GetTeamMembers", () =>
+        gitHub.query("GetTeamMembers", () =>
           HttpResponse.json({
             errors: [
               {

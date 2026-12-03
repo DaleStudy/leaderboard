@@ -21,14 +21,12 @@ export function createFetchService() {
             // 기수(코호트)는 명확하게 숫자로 구성되어 있다고 가정한다.
             const cohort = parseInt(team.name.replace(teamPrefix, ""), 10);
 
-            return members.map(
-              (member): MemberIdentity => ({
-                id: member.login.toLocaleLowerCase(),
-                name: member.login,
-                profileUrl: member.avatarUrl,
-                cohorts: [cohort],
-              }),
-            );
+            return members.map((member): MemberIdentity => ({
+              id: member.login.toLocaleLowerCase(),
+              name: member.login,
+              profileUrl: member.avatarUrl,
+              cohorts: [cohort],
+            }));
           }),
       );
 

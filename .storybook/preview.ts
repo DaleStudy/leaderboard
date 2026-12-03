@@ -1,14 +1,12 @@
 /// <reference lib="dom" />
+/// <reference types="vite/client" />
 
 import "../src/index.css";
 import type { Preview } from "@storybook/react-vite";
-import { initialize, mswLoader } from "msw-storybook-addon";
+import { mswLoader } from "msw-storybook-addon/csf3";
 import { useEffect } from "react";
 import React from "react";
 import { client } from "../src/api/infra/gitHub/gitHubClient";
-
-// Initialize MSW
-initialize();
 
 const preview: Preview = {
   parameters: {
@@ -24,7 +22,7 @@ const preview: Preview = {
   },
   tags: ["autodocs"],
   // Provide the MSW addon loader globally
-  loaders: [mswLoader],
+  loaders: [mswLoader()],
   decorators: [
     (Story, context) => {
       const QueryParamsDecorator = () => {
