@@ -18,7 +18,7 @@ jobs:
   chromatic:
     environment:
       name: chromatic
-      url: https://${{ github.head_ref }}--67451d0423c813a4784afd4a.chromatic.com
+      url: ${{ steps.chromatic.outputs.storybookUrl }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -27,5 +27,6 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install
       - uses: chromaui/action@latest
+        id: chromatic
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
