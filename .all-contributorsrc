@@ -1,0 +1,103 @@
+{
+  "projectName": "leaderboard",
+  "projectOwner": "DaleStudy",
+  "repoType": "github",
+  "files": ["README.md"],
+  "commit": true,
+  "commitConvention": "angular",
+  "commitType": "docs",
+  "contributorsPerLine": 7,
+  "contributors": [
+    {
+      "login": "DaleSeo",
+      "name": "Dale Seo",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5466341?v=4",
+      "profile": "https://daleseo.com/",
+      "contributions": ["code", "doc"]
+    },
+    {
+      "login": "Sunjae95",
+      "name": "이선재",
+      "avatar_url": "https://avatars.githubusercontent.com/u/63578094?v=4",
+      "profile": "https://sunjae95.github.io/",
+      "contributions": ["code"]
+    },
+    {
+      "login": "SamTheKorean",
+      "name": "Sam Lee",
+      "avatar_url": "https://avatars.githubusercontent.com/u/104721736?v=4",
+      "profile": "https://github.com/SamTheKorean",
+      "contributions": ["code"]
+    },
+    {
+      "login": "sounmind",
+      "name": "Evan Suhyeong Lee",
+      "avatar_url": "https://avatars.githubusercontent.com/u/37020415?v=4",
+      "profile": "https://blog.evanshlee.com/",
+      "contributions": ["code", "doc"]
+    },
+    {
+      "login": "hsjeong-evidnet",
+      "name": "hsjeong",
+      "avatar_url": "https://avatars.githubusercontent.com/u/266971101?v=4",
+      "profile": "https://github.com/hsjeong-evidnet",
+      "contributions": ["code"]
+    },
+    {
+      "login": "HC-kang",
+      "name": "Heechan Kang",
+      "avatar_url": "https://avatars.githubusercontent.com/u/81678439?v=4",
+      "profile": "https://velog.io/@hc-kang",
+      "contributions": ["code"]
+    },
+    {
+      "login": "novacat25",
+      "name": "NovaCat",
+      "avatar_url": "https://avatars.githubusercontent.com/u/37829927?v=4",
+      "profile": "https://github.com/novacat25",
+      "contributions": ["code"]
+    },
+    {
+      "login": "parkhojeong",
+      "name": "Hojeong Park",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34734102?v=4",
+      "profile": "https://github.com/parkhojeong",
+      "contributions": ["code"]
+    },
+    {
+      "login": "hyoseong1994",
+      "name": "hyoseong",
+      "avatar_url": "https://avatars.githubusercontent.com/u/50227228?v=4",
+      "profile": "https://github.com/hyoseong1994",
+      "contributions": ["code"]
+    },
+    {
+      "login": "yolophg",
+      "name": "Helena Park",
+      "avatar_url": "https://avatars.githubusercontent.com/u/38199103?v=4",
+      "profile": "https://github.com/yolophg",
+      "contributions": ["design"]
+    },
+    {
+      "login": "Chaedie",
+      "name": "Chaedong Im",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88099590?v=4",
+      "profile": "https://github.com/Chaedie",
+      "contributions": ["bug"]
+    },
+    {
+      "login": "Zioq",
+      "name": "Jaehyeon Robert Han",
+      "avatar_url": "https://avatars.githubusercontent.com/u/51384208?v=4",
+      "profile": "https://github.com/Zioq",
+      "contributions": ["ideas"]
+    },
+    {
+      "login": "bky373",
+      "name": "Borahm Lee",
+      "avatar_url": "https://avatars.githubusercontent.com/u/49539592?v=4",
+      "profile": "https://bky373.github.io/",
+      "contributions": ["ideas"]
+    }
+  ]
+}
