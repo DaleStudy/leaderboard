@@ -4,7 +4,7 @@
 
 달레 스터디 리트코드 스터디 참가자들이 Blind 75 문제를 얼마나 풀었는지 보여주는 [리더보드](https://leaderboard.dalestudy.com). 푼 문제 수에 따라 씨앗부터 나무까지 등급이 오르고, 참가자별 풀이 현황과 수료증 페이지도 있습니다.
 
-개발에 필요한 내용은 [CLAUDE.md](CLAUDE.md)에 있고, 컴포넌트는 [Storybook](https://main--67451d0423c813a4784afd4a.chromatic.com/)에서 볼 수 있습니다.
+개발에 필요한 내용은 [CLAUDE.md](CLAUDE.md)에 있습니다.
 
 ## 기여 (Contribution)
 
