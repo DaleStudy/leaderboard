@@ -15,17 +15,15 @@ jobs:
       - run: bun run coverage
       - run: bun run build
 
-  chromatic:
-    environment:
-      name: chromatic
-      url: https://${{ github.head_ref }}--67451d0423c813a4784afd4a.chromatic.com
+  test-storybook:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
       - run: bun install
-      - uses: chromaui/action@latest
-        with:
-          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run build-storybook --quiet
+      - run: |
+          bunx http-server storybook-static --port 6006 --silent &
+          bunx wait-on tcp:127.0.0.1:6006
+          bun run test-storybook

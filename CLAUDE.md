@@ -242,7 +242,7 @@ bun run coverage      # Tests with 70% threshold
 bun run build         # Production build
 ```
 
-Plus Chromatic deployment for visual regression testing.
+Plus Storybook accessibility tests against a static Storybook build.
 
 ### Pre-commit Hooks
 
