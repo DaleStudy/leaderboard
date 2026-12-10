@@ -30,6 +30,32 @@ function createMockMember(custom: Partial<Member> = {}): Member {
   };
 }
 
+test("starts in the loading state before the initial fetch resolves", async () => {
+  let resolveFetch!: (members: Member[]) => void;
+  const getMembers = vi.fn(
+    () =>
+      new Promise<Member[]>((resolve) => {
+        resolveFetch = resolve;
+      }),
+  );
+  const loadingStates: boolean[] = [];
+
+  const { result } = renderHook(() => {
+    const state = useMembers({ getMembers });
+    loadingStates.push(state.isLoading);
+    return state;
+  });
+
+  expect(loadingStates[0]).toBe(true);
+  expect(result.current.isLoading).toBe(true);
+
+  await act(async () => {
+    resolveFetch([createMockMember()]);
+  });
+
+  expect(result.current.isLoading).toBe(false);
+});
+
 test("fetch member info successfully and update state", async () => {
   const expectedMembers: Member[] = [
     createMockMember({ cohorts: [1] }),
