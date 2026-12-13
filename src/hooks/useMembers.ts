@@ -18,7 +18,7 @@ export type Filter = {
 const useMembers: UseMembers = function ({ getMembers }) {
   const [members, setMembers] = useState<Member[]>([]);
   const [totalCohorts, setTotalCohorts] = useState<number>(0);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<unknown | null>(null);
   const [filter, setFilter] = useState<Filter>({
     name: "",
@@ -27,8 +27,6 @@ const useMembers: UseMembers = function ({ getMembers }) {
 
   useEffect(() => {
     async function fetchMemberInfo() {
-      setIsLoading(true);
-
       try {
         const members = await getMembers();
         const totalCohorts = Math.max(
